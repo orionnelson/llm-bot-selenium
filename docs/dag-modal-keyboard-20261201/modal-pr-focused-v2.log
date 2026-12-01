@@ -1,0 +1,15 @@
+
+> workflow-studio@0.1.0 test
+> vitest run --run src/modal-keyboard.test.js src/keyboard-shortcuts.test.jsx
+
+
+ RUN  v3.2.7 /var/lib/openclaw/.openclaw/workspace/projects/observability_browser_agent/modal-pr-20261123/ui
+
+ ✓ src/modal-keyboard.test.js (14 tests) 12ms
+ ✓ src/keyboard-shortcuts.test.jsx (14 tests) 17ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  12:33:08
+   Duration  665ms (transform 300ms, setup 0ms, collect 511ms, tests 30ms, environment 0ms, prepare 142ms)
+

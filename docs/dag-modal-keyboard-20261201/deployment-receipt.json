@@ -1,0 +1,24 @@
+{
+  "deployed": true,
+  "archive_sha256": "98070bfeaa0b6aaa8504b7d04233010f60e632262dc4f6dd0ce59fca4e950dc2",
+  "backup": "/srv/opencode/data/opencode/tool-output/modal-owner-20261201/runtime-backup-v2",
+  "old_assets": "/srv/opencode/data/opencode/tool-output/sre-grid-studio/ui-dist-modal-previous-v2-20261201",
+  "source_hashes": {
+    "ui/src/App.tsx": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+    "ui/src/RecordingDAG.tsx": "2fbe2555249d1afa7c80d1bf287eea1d40157682fdf4f5b4757ccaa552770801",
+    "ui/src/useModalKeyboard.ts": "08b791a0c035d9a00ab7697581be80671a491c98bb7625a229f7def7c152090d"
+  },
+  "build_hashes": {
+    "assets/elk.bundled-VoYbEOw8.js": "71b38ea6fe35cd1c5d82712d8d126f9185c73ea4d92162dead710fcb82d0b279",
+    "assets/index-CVciyq4x.js": "d53fd6e99f3c3d0927bcc62a02570641fe4bca0d8e6b799d3801616ca187ee5a",
+    "assets/index-D49YJJ-C.css": "f4a721b7f4da8ba165d0306e41f9560156e531810ac1ff7bb923a35d5c9850f8",
+    "index.html": "502a3d7db38ed433be978b9a630473adac6dae376d9a46ff247ff2355ac2b009"
+  },
+  "runtime_app_before_sha256": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+  "runtime_app_after_sha256": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+  "preserved_baseline_files": 634,
+  "recording_directories": 86,
+  "backend_restarted": false,
+  "active_operations": false,
+  "grid_sessions": 0
+}

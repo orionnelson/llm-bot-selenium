@@ -1,0 +1,48 @@
+{
+  "mode": "before",
+  "variant": "editor",
+  "session_closed": true,
+  "writes": [],
+  "isolation": {
+    "mode": "container",
+    "browserSandbox": false
+  },
+  "initial_focus": {
+    "label": null,
+    "tag": "BUTTON",
+    "text": "DAG"
+  },
+  "initial_focus_inside": false,
+  "native_exports": {
+    "Space": "workflow_dag.py",
+    "Enter": "workflow.layout.json",
+    "downloads": [
+      "workflow_dag.py",
+      "workflow.layout.json"
+    ]
+  },
+  "escape_closed": true,
+  "escape_restored_opener": false,
+  "state": "reproduced",
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "source_sha256": "14a4067e3518d8b32f11c76d086301f6a82979aeb2cb79f47be27d2e6d260620",
+  "app_sha256": "d4c244f27d670db2aba69960681c467327bd4452326067274d2392be881ccf1e",
+  "index_sha256": "98899f4444ac1e9073eca7a0586aed6411274d577c08172716c23e71d638f97e",
+  "bundle": [
+    "http://opencode-svc.llms.svc.cluster.local:3002/assets/index-CxFsCvmb.js"
+  ],
+  "screenshots": [
+    "02-initial-focus.png",
+    "01-full-dag-opener.png",
+    "03-editor-escape.png"
+  ]
+}

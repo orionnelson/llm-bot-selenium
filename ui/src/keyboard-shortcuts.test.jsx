@@ -59,3 +59,16 @@ it('preserves App Escape and explicit Ctrl+S when a button has focus',()=>{
  h.keys.get('keydown')({key:'Escape',target:{closest},preventDefault});expect(useStudio.getState().selected).toBe('');render(App);
  h.keys.get('keydown')({key:'s',ctrlKey:true,target:{closest},preventDefault});expect(preventDefault).toHaveBeenCalledOnce();expect(localStorage.setItem).toHaveBeenCalled();
 });
+
+function elements(node){if(!node||typeof node!=='object')return [];return [node,...(Array.isArray(node.props?.children)?node.props.children:[node.props?.children]).flatMap(elements)];}
+it('wires only the editor Python DAG modal to the shared keyboard ref and preserves Close/backdrop',()=>{
+ let tree=render(App);elements(tree).find(e=>e.props?.title==='View functional Python DAG').props.onClick();tree=render(App);
+ const dialog=elements(tree).find(e=>e.props?.['aria-label']==='Python DAG');
+ expect(dialog.props.role).toBe('dialog');expect(dialog.props['aria-modal']).toBe(true);expect(dialog.props.tabIndex).toBe(-1);expect(dialog.props.ref).toEqual({current:null});
+ const stopPropagation=vi.fn();dialog.props.onClick({stopPropagation});expect(stopPropagation).toHaveBeenCalledOnce();
+ elements(tree).find(e=>e.props?.['aria-label']==='Close dialog').props.onClick();tree=render(App);expect(elements(tree).some(e=>e.props?.className==='modal')).toBe(false);
+ elements(tree).find(e=>e.props?.title==='View functional Python DAG').props.onClick();tree=render(App);elements(tree).find(e=>e.props?.className==='modal-backdrop').props.onClick();tree=render(App);
+ expect(elements(tree).some(e=>e.props?.className==='modal')).toBe(false);
+ elements(tree).find(e=>e.type==='button'&&e.props.children?.some?.(c=>c==='Schedule')).props.onClick();tree=render(App);
+ const schedule=elements(tree).find(e=>e.props?.className==='modal');expect(schedule.props.ref).toBeUndefined();expect(schedule.props.role).toBeUndefined();expect(schedule.props.tabIndex).toBeUndefined();
+});

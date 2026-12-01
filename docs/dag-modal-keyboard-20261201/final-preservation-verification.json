@@ -1,0 +1,71 @@
+{
+  "source_changes": [
+    "ui/src/App.tsx",
+    "ui/src/RecordingDAG.tsx",
+    "ui/src/recording-dag-ui.test.jsx",
+    "ui/src/useModalKeyboard.ts",
+    "ui/src/modal-keyboard.test.js"
+  ],
+  "source_hashes": {
+    "ui/src/App.tsx": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+    "ui/src/RecordingDAG.tsx": "2fbe2555249d1afa7c80d1bf287eea1d40157682fdf4f5b4757ccaa552770801",
+    "ui/src/useModalKeyboard.ts": "08b791a0c035d9a00ab7697581be80671a491c98bb7625a229f7def7c152090d",
+    "ui/src/modal-keyboard.test.js": "3a1037e29947cf5ce48cd8cebd7ecfa5c4feb58b13bb0e1a06ee1731f0d95edd",
+    "ui/src/recording-dag-ui.test.jsx": "e9af54b80395a5327d516c82647c2bc069342d44bf3b677e64a3abe072718be9"
+  },
+  "preserved_baseline_files": 634,
+  "preserved_backend_files": 33,
+  "recording_files_unchanged": 538,
+  "recording_directories_unchanged": 86,
+  "canonical_sha256": "0808f24144826d64f4682d0c6d212af4b8bfaa52d9e758d8e250dcb85e184ef3",
+  "grid_ready": true,
+  "grid_sessions": 0,
+  "model_busy": false,
+  "same_app_process_pids": {
+    "backend": 5024,
+    "frontend": 5025
+  },
+  "runtime_source_hashes": {
+    "ui/src/App.tsx": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+    "ui/src/RecordingDAG.tsx": "2fbe2555249d1afa7c80d1bf287eea1d40157682fdf4f5b4757ccaa552770801",
+    "ui/src/useModalKeyboard.ts": "08b791a0c035d9a00ab7697581be80671a491c98bb7625a229f7def7c152090d"
+  },
+  "build_hashes": {
+    "assets/elk.bundled-VoYbEOw8.js": "71b38ea6fe35cd1c5d82712d8d126f9185c73ea4d92162dead710fcb82d0b279",
+    "assets/index-CVciyq4x.js": "d53fd6e99f3c3d0927bcc62a02570641fe4bca0d8e6b799d3801616ca187ee5a",
+    "assets/index-D49YJJ-C.css": "f4a721b7f4da8ba165d0306e41f9560156e531810ac1ff7bb923a35d5c9850f8",
+    "index.html": "502a3d7db38ed433be978b9a630473adac6dae376d9a46ff247ff2355ac2b009"
+  },
+  "tested_inputs": 82,
+  "evidence_hashes": {
+    "evidence-before/01-full-dag-opener.png": "74602e20081afc25ba37effcc65fa403dae7667ca708f8f955ec580000678449",
+    "evidence-before/02-initial-focus.png": "84e89bd646bb482dee8aa55baf71252fc8ec404bb0fc1456053614c3c67284df",
+    "evidence-before/03-escape-ignored.png": "707c73a65e012121d803beb60ba20af25489569f8f44bc2776284a35efc11952",
+    "evidence-before/receipt.json": "50675325c992a350bae73cfccc54e9b0b5d258fc121e8024f076dd1e3f821b1b",
+    "evidence-before-editor/01-full-dag-opener.png": "921fff13bfbe49f247ee48164fcfc507e625062e1662346557a4e35b8d793283",
+    "evidence-before-editor/02-initial-focus.png": "7c75d0fbad0230caece710bdf63f0b2bf401cfd77440be633f83f3b08c8c5cd0",
+    "evidence-before-editor/03-editor-escape.png": "6726c1a1ea4a9a53e6bc44d64b5889d85d1672076dd35eed234b29235d027d68",
+    "evidence-before-editor/receipt.json": "24d1902b0ae067157f922a2c65dbaf983316cba1b43fc25baa167952c0990775",
+    "evidence-after/01-full-dag-opener.png": "4b531c6f4e186716d6df372ea48ef37735b6c71eea41594bd1570a397c3a6dc6",
+    "evidence-after/02-initial-focus.png": "1468696a19c456b0984623bc48c171a0b15f0f74fd32a15c5c24ff0ef17cab09",
+    "evidence-after/03-shift-tab-wrap.png": "c1524b7ecf9f021541a6bfbeca4e20b126a080cea52d932503dad3d2d02583e5",
+    "evidence-after/04-background-isolated.png": "7840fdabfe73e0df55123b86b8845fc70be431c99f3230bf08a7ad0950c649e1",
+    "evidence-after/05-escape-restored.png": "bd9441e33f030c3a39b35cbc6d3a6b4ccce489d7ec1b5e4ed115db0412037d92",
+    "evidence-after/06-recording-restored.png": "bfafc57850bf563cb41f7ae0ba9e06693e8721c6fe513a06476d4a109bae1b17",
+    "evidence-after/receipt.json": "c2f505924414098b6ede0da22bf3d48028759ce99521bbe5dc15044a7c2321f9",
+    "evidence-after-editor/01-full-dag-opener.png": "921fff13bfbe49f247ee48164fcfc507e625062e1662346557a4e35b8d793283",
+    "evidence-after-editor/02-initial-focus.png": "e0b7c645aa740067c17dd547fddf3b77c9ec5cd76ce021f5cf56949ec616e6a3",
+    "evidence-after-editor/03-shift-tab-wrap.png": "d614a75c73e124cf510f419fcd377fcf41e8b6cf3ddf90eb8bcef87d301eba04",
+    "evidence-after-editor/04-background-isolated.png": "bb2abb7e6011d0fd083bafb8bfdbc843f3ac77814c2feea811908580d9f52860",
+    "evidence-after-editor/05-escape-restored.png": "2681a6ec281f488ad3facb6fda729515a19ad6f3218ed91c1f12ddbfb1509313",
+    "evidence-after-editor/06-recording-restored.png": "8f70c4884c29ca0ed857d77c83a7f4edd22dbc09f27519525f42a7607750e439",
+    "evidence-after-editor/receipt.json": "0197c81577e2528680f0816167aa375ab07941b24cefebfeee705e10961e532b",
+    "evidence-after-v1/01-full-dag-opener.png": "c951a61084b306bc34a1e936c104d62d4571211c027476488ed2c69fbac97559",
+    "evidence-after-v1/02-initial-focus.png": "1468696a19c456b0984623bc48c171a0b15f0f74fd32a15c5c24ff0ef17cab09",
+    "evidence-after-v1/03-shift-tab-wrap.png": "deb1e4bf06f8b6ec44b3005be3236158c3c1d58f3282443b868789fe5198c3f4",
+    "evidence-after-v1/04-background-isolated.png": "7840fdabfe73e0df55123b86b8845fc70be431c99f3230bf08a7ad0950c649e1",
+    "evidence-after-v1/05-escape-restored.png": "bd9441e33f030c3a39b35cbc6d3a6b4ccce489d7ec1b5e4ed115db0412037d92",
+    "evidence-after-v1/06-recording-restored.png": "bfafc57850bf563cb41f7ae0ba9e06693e8721c6fe513a06476d4a109bae1b17",
+    "evidence-after-v1/receipt.json": "eb72ca9e6c53c1c1dd7583695aaea4b41a9e49168f2d85d93c10646b60b737f2"
+  }
+}
