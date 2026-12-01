@@ -1,0 +1,37 @@
+
+> workflow-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /var/lib/openclaw/.openclaw/workspace/projects/observability_browser_agent/modal-pr-20261123/ui
+
+ ✓ src/connection-layout.test.js (2 tests) 3ms
+ ✓ src/modal-keyboard.test.js (14 tests) 16ms
+ ✓ src/workflow.test.ts (39 tests) 24ms
+ ✓ src/dag.test.ts (8 tests) 15ms
+ ✓ src/browser-observation.test.js (16 tests) 194ms
+ ✓ src/python-artifacts.test.js (1 test) 42ms
+ ✓ src/sre.test.ts (10 tests) 11ms
+ ✓ src/reconnect.test.ts (3 tests) 11ms
+ ✓ src/python-recording.test.ts (8 tests) 12ms
+ ✓ src/control-snippets-layout.test.ts (28 tests) 30ms
+ ✓ src/dag-python.test.js (1 test) 79ms
+ ✓ src/connections.test.ts (8 tests) 28ms
+ ✓ src/browser.test.js (2 tests) 147ms
+ ✓ src/grid-state.test.tsx (5 tests) 33ms
+ ✓ src/journey-proxy.test.js (1 test) 4ms
+ ✓ src/python-revision.test.tsx (3 tests) 17ms
+ ✓ src/backend.test.js (8 tests) 204ms
+ ✓ src/journey-ui.test.jsx (4 tests) 130ms
+ ✓ src/reconnect-ui.test.tsx (4 tests) 28ms
+ ✓ src/keyboard-shortcuts.test.jsx (14 tests) 22ms
+ ✓ src/ui-review.test.tsx (5 tests) 27ms
+ ✓ src/workspace-render.test.tsx (5 tests) 26ms
+ ✓ src/observer-session.test.js (3 tests) 430ms
+ ✓ src/page-seed-cli.test.js (19 tests) 1064ms
+
+ Test Files  24 passed (24)
+      Tests  211 passed (211)
+   Start at  12:33:09
+   Duration  1.68s (transform 1.98s, setup 0ms, collect 7.58s, tests 2.60s, environment 5ms, prepare 2.18s)
+

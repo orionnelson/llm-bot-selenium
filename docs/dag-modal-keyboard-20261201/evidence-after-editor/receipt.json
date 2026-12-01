@@ -1,0 +1,89 @@
+{
+  "mode": "after",
+  "variant": "editor",
+  "session_closed": true,
+  "writes": [],
+  "isolation": {
+    "mode": "container",
+    "browserSandbox": false
+  },
+  "initial_focus": {
+    "label": "Close dialog",
+    "tag": "BUTTON",
+    "text": ""
+  },
+  "initial_focus_inside": true,
+  "background_opener_inert": true,
+  "tab_order": [
+    {
+      "label": null,
+      "tag": "PRE",
+      "text": "Scrollable DAG source"
+    },
+    {
+      "label": null,
+      "tag": "BUTTON",
+      "text": "Export Python DAG"
+    },
+    {
+      "label": null,
+      "tag": "BUTTON",
+      "text": "Export layout only"
+    },
+    {
+      "label": null,
+      "tag": "BUTTON",
+      "text": "Export DAG bundle"
+    },
+    {
+      "label": "Close dialog",
+      "tag": "BUTTON",
+      "text": ""
+    }
+  ],
+  "shift_tab_wrap": {
+    "label": null,
+    "tag": "BUTTON",
+    "text": "Export DAG bundle"
+  },
+  "native_exports": {
+    "Space": "workflow_dag.py",
+    "Enter": "workflow.layout.json",
+    "downloads": [
+      "workflow_dag.py",
+      "workflow.layout.json"
+    ]
+  },
+  "background_shortcuts_isolated": true,
+  "escape_closed_and_restored": true,
+  "mouse_close_and_restored": true,
+  "native_space_enter_close_and_restored": true,
+  "backdrop_close_and_restored": true,
+  "background_inert_removed": true,
+  "recording_readonly_editor_retained": true,
+  "state": "passed",
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "source_sha256": "2fbe2555249d1afa7c80d1bf287eea1d40157682fdf4f5b4757ccaa552770801",
+  "app_sha256": "680ea6f6155e8339f4573123b04f63ad942c21f54e197959b564d0d5353e6a57",
+  "index_sha256": "502a3d7db38ed433be978b9a630473adac6dae376d9a46ff247ff2355ac2b009",
+  "bundle": [
+    "http://opencode-svc.llms.svc.cluster.local:3002/assets/index-CVciyq4x.js"
+  ],
+  "screenshots": [
+    "06-recording-restored.png",
+    "02-initial-focus.png",
+    "03-shift-tab-wrap.png",
+    "05-escape-restored.png",
+    "01-full-dag-opener.png",
+    "04-background-isolated.png"
+  ]
+}

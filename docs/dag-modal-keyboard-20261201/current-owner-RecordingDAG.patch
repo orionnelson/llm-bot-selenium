@@ -1,0 +1,26 @@
+--- a/ui/src/RecordingDAG.tsx
++++ b/ui/src/RecordingDAG.tsx
+@@ -5,6 +5,7 @@
+ import {useJourneyDraft} from './journey-state';
+ import {recordingTopology,recordingWorkflow} from './recording-view';
+ import DAGInspector from './DAGInspector';
++import {useModalKeyboard} from './useModalKeyboard';
+ 
+ function RecordingTask({id,data,selected,sourcePosition,targetPosition}:NodeProps<FlowNode>){const run=useGrid(s=>s.run),step=run?.steps.find(step=>step.id===id);const state=step?.state??(id==='start'?'recorded':id==='end'?run?.status:'pending');return <article className={`recording-task ${selected?'selected':''}`}><Handle type="target" position={targetPosition??Position.Left} isConnectable={false}/><strong>{data.label}</strong><code>{id}</code><span>{step?'Step result':'Boundary'}: {state}</span>{step&&<small>Source review: pending</small>}<Handle type="source" position={sourcePosition??Position.Right} isConnectable={false}/></article>;}
+ const recordingNodes:NodeTypes={action:RecordingTask};
+@@ -12,6 +13,7 @@
+ export function RecordingCanvas({onCopy}:{onCopy:()=>void}){
+  const run=useGrid(s=>s.run)!,draft=useJourneyDraft(),flow=useReactFlow();
+  const [tab,setTab]=useState('Instructions'),[full,setFull]=useState(false),[expandedGraph,setExpandedGraph]=useState(false);
++ const fullDialog=useModalKeyboard(full,()=>setFull(false));
+  const initialized=useNodesInitialized(),canvas=useRef<HTMLDivElement|null>(null);
+  const [size,setSize]=useState({width:0,height:0});
+  const [geometry,setGeometry]=useState<{runId:string;dimensions:Record<string,{width:number;height:number}>}>({runId:run.id,dimensions:{}});
+@@ -55,6 +57,6 @@
+    <div role="tabpanel" tabIndex={0}>{tab==='Instructions'?<section aria-label="Recorded instructions"><b>Original recorded requests · read-only</b><ol>{run.journey!.instructions.map((instruction,index)=><li key={index}>{instruction}</li>)}</ol>{!!run.journey!.expandedInstructions?.length&&<><b>Expanded browser instructions</b><ol>{run.journey!.expandedInstructions.map((instruction,index)=><li key={index}>{instruction}</li>)}</ol></>}</section>:tab==='Task DAG'?<DAGInspector workflow={workflow} selected={selected}/>:tab==='Python'?<><b>{selected} · inert PythonSource · review pending</b><pre>{task?.data.config.python?.source??'No source recorded.'}</pre></>:<section><b>{selected} · {step?.state??evidence?.state??run.status}</b><h4>Expected instruction</h4><p>{typeof expected==='string'?expected:step?.label??'No instruction recorded.'}</p><h4>Observed result</h4><p>{typeof observed==='string'?observed:step?.result??'No observed result recorded.'}</p>{step?.failureReason&&<p role="status">{step.failureReason}</p>}<details><summary>Recorded task evidence</summary><pre>{JSON.stringify(evidence??{},null,2)}</pre></details></section>}</div>
+    <details><summary>Copy recording for editing</summary><p>Replaces the editable draft. Review the copied source, then use Save explicitly.</p><button onClick={onCopy}>Copy recording to editable draft (replace draft)</button></details>
+   </section>
+-  {full&&<div className="modal-backdrop" onClick={()=>setFull(false)}><section className="modal" role="dialog" aria-modal="true" aria-label="Recording full DAG" onClick={e=>e.stopPropagation()}><header><h3>Recording DAG · read-only</h3><button onClick={()=>setFull(false)} aria-label="Close recording DAG">×</button></header><DAGInspector workflow={workflow}/></section></div>}
++  {full&&<div className="modal-backdrop" onClick={()=>setFull(false)}><section ref={fullDialog} tabIndex={-1} className="modal" role="dialog" aria-modal="true" aria-label="Recording full DAG" onClick={e=>e.stopPropagation()}><header><h3>Recording DAG · read-only</h3><button onClick={()=>setFull(false)} aria-label="Close recording DAG">×</button></header><DAGInspector workflow={workflow}/></section></div>}
+  </section>;
+ }
