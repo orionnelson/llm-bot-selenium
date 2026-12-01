@@ -1,0 +1,68 @@
+{
+  "existingRunnerActualTrial": {
+    "dagId": "sre_replay_c8c51c5bff3fd18d249986b245bd34256e7c5787f48d398930817c46c3114825",
+    "runId": "manual__existing_runner_20261201_eb511762",
+    "kind": "existing immutable project replay runner; NOT new-export exact artifact acceptance",
+    "newArtifactDiscovery": "blocked: new mounted file absent from active bundle list",
+    "dependenciesModified": false,
+    "loadedSourceSha256": "4bb20f1969d2198aeba3586fd49e15533e70d7beacc5d4058e0783f98e2b6c37",
+    "triggerState": "queued",
+    "state": "failed",
+    "taskStates": [
+      {
+        "task_id": "replay_chain",
+        "state": "failed",
+        "try_number": 1
+      }
+    ],
+    "replayResult": {
+      "state": "failed",
+      "steps": [
+        {
+          "step": 0,
+          "task": "startup",
+          "state": "failed",
+          "reason": "Selenium dependency unavailable in replay environment"
+        }
+      ],
+      "artifactId": "c8c51c5bff3fd18d249986b245bd34256e7c5787f48d398930817c46c3114825"
+    },
+    "pausedRestored": true
+  },
+  "newExportTrial": {
+    "dagId": "sre_replay_5eb62ade073bc8d842d17889fd240095271f15a16e305e4524a6f9cd3d161080",
+    "artifactSha256": "f6eba6d48d5ef21432a7c68823f52385823cbc4ad594b0385bbd74723caae672",
+    "canonicalRevision": "ff7babf16bd5fcea80d2d1643dead4fb1a398d4a2d8e0085d86f949842355683",
+    "bundleSha256": "ded63c0d3279ce73a6c7cc29f5650a70247e173f2c2cb59a368bb48f4c9af831",
+    "defaultPaused": true,
+    "schedule": null,
+    "appExecutorEnabled": false,
+    "runId": "manual__export_trial_20261201_0b31712c",
+    "blocked": "New paused manual test DAG not discovered within150seconds"
+  },
+  "newArtifactRunTriggered": false,
+  "newArtifactBrowserAcceptance": false,
+  "workerDependencyCheck": {
+    "dagId": "sre_replay_worker_diagnostic_20261119",
+    "runId": "manual__export_check_20261201_e255a40f",
+    "browserStarted": false,
+    "triggerState": "queued",
+    "state": "success",
+    "tasks": [
+      {
+        "task_id": "inspect_worker",
+        "state": "success",
+        "try_number": 1
+      }
+    ],
+    "worker": {
+      "python": "3.13.18",
+      "interpreter": "/home/airflow/.local/bin/python",
+      "browser_started": false,
+      "selenium_importable": false,
+      "dependencies_modified": false,
+      "selenium_distribution": null
+    },
+    "pausedRestored": true
+  }
+}

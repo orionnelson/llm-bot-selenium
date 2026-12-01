@@ -1,0 +1,60 @@
+{
+  "state": "passed-standalone-ui-blocked",
+  "model_calls": 0,
+  "product_deployed": false,
+  "fixture_changed": false,
+  "python": "3.11.17",
+  "selenium": "4.51.0",
+  "baseline_sha256": "59c91c67acf69a581fd149ba3e990a0946fc1dae37a882662f6860a3cf1a5ee0",
+  "replacement_sha256": "5cc1d234e110673cfce4556748514968ccb7dadbdae4387fff2c9639e574833b",
+  "stale_artifact_unchanged": true,
+  "limitation": "Missing-element scenario uses a deliberately stale reviewed plan against the unchanged shared fixture; it does not claim the baseline artifact failed after a fixture mutation",
+  "ui_gate": "blocked: pod-IP isolated preview did not render; HTTP is not UI proof",
+  "runs": {
+    "baseline": {
+      "returncode": 0,
+      "initial_files": [
+        "workflow_dag.py"
+      ],
+      "PYTHONPATH_present": false,
+      "isolated_python": true,
+      "explicit_isolation": "container",
+      "export_server_closed": true,
+      "artifact_sha256": "59c91c67acf69a581fd149ba3e990a0946fc1dae37a882662f6860a3cf1a5ee0",
+      "owned_session_quit": true,
+      "grid_free_after": true,
+      "invocation": "python -I workflow_dag.py --grid <operator-existing-grid> --browser edge",
+      "actual_observable_outcome": "Real click revealed Errors: 0, real link reached details.html, exact visible Errors: 0 assertion passed"
+    },
+    "stale-locator": {
+      "returncode": 2,
+      "initial_files": [
+        "workflow_dag.py"
+      ],
+      "PYTHONPATH_present": false,
+      "isolated_python": true,
+      "explicit_isolation": "container",
+      "export_server_closed": true,
+      "artifact_sha256": "32494e4b50237af5eac1e4cfe7db2ec138f8fc71a077729aef3326fbebb2ea2f",
+      "owned_session_quit": true,
+      "grid_free_after": true,
+      "invocation": "python -I workflow_dag.py --grid <operator-existing-grid> --browser edge",
+      "missing_element_failed_visibly_without_healing": true
+    },
+    "reviewed-replacement": {
+      "returncode": 0,
+      "initial_files": [
+        "workflow_dag.py"
+      ],
+      "PYTHONPATH_present": false,
+      "isolated_python": true,
+      "explicit_isolation": "container",
+      "export_server_closed": true,
+      "artifact_sha256": "5cc1d234e110673cfce4556748514968ccb7dadbdae4387fff2c9639e574833b",
+      "owned_session_quit": true,
+      "grid_free_after": true,
+      "invocation": "python -I workflow_dag.py --grid <operator-existing-grid> --browser edge",
+      "actual_observable_outcome": "Real click revealed Errors: 0, real link reached details.html, exact visible Errors: 0 assertion passed"
+    }
+  }
+}
