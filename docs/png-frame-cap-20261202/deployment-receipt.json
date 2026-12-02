@@ -1,0 +1,17 @@
+{
+  "state": "deployed",
+  "scope": [
+    "triage/browser_loop.py"
+  ],
+  "canonical_sha": "0808f24144826d64f4682d0c6d212af4b8bfaa52d9e758d8e250dcb85e184ef3",
+  "ui_index_sha": "502a3d7db38ed433be978b9a630473adac6dae376d9a46ff247ff2355ac2b009",
+  "recording_files_before": 555,
+  "pids": {
+    "backend": 33230,
+    "frontend": 33231
+  },
+  "source_hashes_verified": true,
+  "ui_build_and_sources_unchanged": true,
+  "all_prior_recordings_unchanged": true,
+  "canonical_unchanged": true
+}

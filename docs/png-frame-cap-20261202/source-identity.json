@@ -1,0 +1,8 @@
+{
+  "base": "7268c20030c488a27a4e0b8cdb66b2680c2cf987",
+  "productionFileSHA256": "d42eb3dbe77f2011b1a2673905df7817f56aa6d914c89e588b37bf9121041851",
+  "ownerSourceSHA256": "55940fa61e748c17d13c233d1c9c669f80c547ff29b17a4537e03c2cc2a046fa",
+  "sharedChangedWriterASTIdentical": true,
+  "wholeOwnerAppIsNotRepositoryVariant": true,
+  "testSHA256": "c534d76f756e8cec573de29ecdbbd59cf88a575208e25a7ca45408b65d017ada"
+}
