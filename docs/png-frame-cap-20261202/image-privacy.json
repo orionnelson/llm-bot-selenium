@@ -1,0 +1,6 @@
+{
+  "inspected": true,
+  "sha256": "6ac0913af8844048b543a1dedbf5696180e6904a0799224b842d810330904cb7",
+  "method": "direct read-tool visual inspection of the exact raw image",
+  "contents": "deterministic synthetic canvas noise only; no user recording/private form/credential data"
+}

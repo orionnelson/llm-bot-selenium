@@ -24,6 +24,19 @@ RUN_ID = re.compile(r'^[0-9a-f]{32}$')
 SECRET_PATH = re.compile(r'(?:password|passwd|pwd|secret|token|authorization|api[_-]?key|access[_-]?key|private[_-]?key|cookie|session|\bsid|\bjwt)\s*[=:]\s*\S+|bearer\s+\S+', re.I)
 DANGEROUS = re.compile(r'\b(delete|destroy|deploy|purchase|transfer|submit|send|password|secret|login|save)\b', re.I)
 TERMINAL = {'passed', 'blocked', 'cancelled', 'failed', 'recording_failed', 'interrupted'}
+# Match the current owner runtime's aggregate recording budget; no per-PNG cap.
+RUN_BYTES = 128 * 1024**2
+MANIFEST_BYTES = 8 * 1024**2
+
+
+class StorageFull(OSError):
+    pass
+
+
+def folder_bytes(folder):
+    return sum(p.stat().st_size for p in folder.rglob('*') if p.is_file())
+
+
 class BrowserBlocked(ValueError):
     pass
 
@@ -144,8 +157,10 @@ def capture(driver, folder, index):
 
 
 def write_frame(png, folder, index):
-    if not isinstance(png, bytes) or len(png) > 1048576 or png[:8] != b'\x89PNG\r\n\x1a\n' or len(png) < 24 or png[12:16] != b'IHDR':
-        raise BrowserBlocked('Invalid/oversized recording frame')
+    if not isinstance(png, bytes) or len(png) < 24 or png[:8] != b'\x89PNG\r\n\x1a\n' or png[12:16] != b'IHDR':
+        raise BrowserBlocked('Invalid recording frame')
+    if not 0 <= index < 96 or folder_bytes(folder) + len(png) > RUN_BYTES - 2 * MANIFEST_BYTES:
+        raise StorageFull('Active recording frame/byte budget reached; captured evidence is retained.')
     width, height = struct.unpack('>II', png[16:24])
     if not 1 <= width <= 1280 or not 1 <= height <= 900:
         raise BrowserBlocked('Frame exceeds capture boundary')

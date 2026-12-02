@@ -1,0 +1,38 @@
+.E.EE
+======================================================================
+ERROR: test_frame_count_budget_is_still_enforced (test_png_frame_limit.PNGFrameLimitTests.test_frame_count_budget_is_still_enforced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/tests/test_png_frame_limit.py", line 56, in test_frame_count_budget_is_still_enforced
+    with self.assertRaises(StorageFull):write_frame(self.image,folder,96)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/triage/browser_loop.py", line 188, in write_frame
+    raise BrowserBlocked('Invalid/oversized recording frame')
+triage.browser_loop.BrowserBlocked: Invalid/oversized recording frame
+
+======================================================================
+ERROR: test_total_recording_budget_is_still_enforced_before_writing (test_png_frame_limit.PNGFrameLimitTests.test_total_recording_budget_is_still_enforced_before_writing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/tests/test_png_frame_limit.py", line 49, in test_total_recording_budget_is_still_enforced_before_writing
+    with patch('triage.browser_loop.folder_bytes',return_value=used),self.assertRaises(StorageFull):write_frame(self.image,folder,0)
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/triage/browser_loop.py", line 188, in write_frame
+    raise BrowserBlocked('Invalid/oversized recording frame')
+triage.browser_loop.BrowserBlocked: Invalid/oversized recording frame
+
+======================================================================
+ERROR: test_valid_png_larger_than_one_mebibyte_is_saved_byte_for_byte (test_png_frame_limit.PNGFrameLimitTests.test_valid_png_larger_than_one_mebibyte_is_saved_byte_for_byte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/tests/test_png_frame_limit.py", line 28, in test_valid_png_larger_than_one_mebibyte_is_saved_byte_for_byte
+    folder=Path(directory);name=write_frame(self.image,folder,0)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/opencode/data/opencode/tool-output/png-cap-owner-20261202/triage/browser_loop.py", line 188, in write_frame
+    raise BrowserBlocked('Invalid/oversized recording frame')
+triage.browser_loop.BrowserBlocked: Invalid/oversized recording frame
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.083s
+
+FAILED (errors=3)

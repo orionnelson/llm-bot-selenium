@@ -1,0 +1,26 @@
+{
+  "kind": "actual Selenium Grid, synthetic high-entropy canvas, real shared capture()",
+  "modelCalls": 0,
+  "newAppRecording": false,
+  "sharedDataWrites": false,
+  "sessionClosed": true,
+  "isolation": {
+    "mode": "container",
+    "browserSandbox": false
+  },
+  "beforeRejected": "Invalid/oversized recording frame",
+  "state": "passed",
+  "pngBytes": 2074149,
+  "pngSHA256": "6ac0913af8844048b543a1dedbf5696180e6904a0799224b842d810330904cb7",
+  "afterAccepted": true,
+  "sourceSHA256": "55940fa61e748c17d13c233d1c9c669f80c547ff29b17a4537e03c2cc2a046fa",
+  "browser": "MicrosoftEdge",
+  "browserVersion": "155.0.4283.45",
+  "dimensions": {
+    "height": 700,
+    "width": 1000
+  },
+  "privacyMaskRemoved": true,
+  "gridFreeAfter": true,
+  "artifact": "frame-00.png"
+}
