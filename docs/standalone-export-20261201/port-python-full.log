@@ -1,0 +1,57 @@
+................................s..................................................................................................................................................................ss..........................ss.........REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 3, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 3, "state": "passed"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-details", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-details", "step": 2, "state": "passed"}
+REPLAY_RESULT {"task": "task-details", "step": 3, "state": "running"}
+REPLAY_RESULT {"task": "task-details", "step": 3, "state": "passed"}
+REPLAY_CLEANUP complete
+PASS standalone Selenium replay (visible result verified; session quit)
+.REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "failed", "reason": "missing or invalid synthetic runtime input"}
+REPLAY_CLEANUP complete
+REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "passed"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "failed", "reason": "explicit wait or visible assertion timed out"}
+REPLAY_CLEANUP complete
+.REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "failed", "reason": "private/form boundary"}
+REPLAY_CLEANUP complete
+REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "failed", "reason": "control identity changed"}
+REPLAY_CLEANUP complete
+REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "failed", "reason": "frame context unsupported"}
+REPLAY_CLEANUP complete
+REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "failed", "reason": "window context unsupported"}
+REPLAY_CLEANUP complete
+REPLAY_SESSION {"session": "unit-owned"}
+REPLAY_RESULT {"task": "startup", "step": 0, "state": "failed", "reason": "browser sandbox disabled"}
+REPLAY_CLEANUP complete
+.......................................
+----------------------------------------------------------------------
+Ran 275 tests in 34.027s
+
+OK (skipped=5)

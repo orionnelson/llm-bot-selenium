@@ -1,0 +1,23 @@
+{
+  "dagId": "sre_replay_worker_diagnostic_20261119",
+  "runId": "manual__export_check_20261201_e255a40f",
+  "browserStarted": false,
+  "triggerState": "queued",
+  "state": "success",
+  "tasks": [
+    {
+      "task_id": "inspect_worker",
+      "state": "success",
+      "try_number": 1
+    }
+  ],
+  "worker": {
+    "python": "3.13.18",
+    "interpreter": "/home/airflow/.local/bin/python",
+    "browser_started": false,
+    "selenium_importable": false,
+    "dependencies_modified": false,
+    "selenium_distribution": null
+  },
+  "pausedRestored": true
+}
