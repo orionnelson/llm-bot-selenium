@@ -1,0 +1,13 @@
+REPLAY_SESSION {"session": "3ed8b353387e927b0cf4faff68722ee3"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 1, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 2, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 3, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 3, "state": "passed"}
+REPLAY_RESULT {"task": "task-open", "step": 4, "state": "running"}
+REPLAY_RESULT {"task": "task-open", "step": 4, "state": "passed"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "running"}
+REPLAY_RESULT {"task": "task-details", "step": 1, "state": "passed"}
+REPLAY_CLEANUP complete
+PASS standalone Selenium replay (visible result verified; session quit)

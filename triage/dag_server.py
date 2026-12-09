@@ -107,11 +107,38 @@ def handler(dag_path, assets, *, test_mode=False, recordings=None):
                     return self.reply(200, snapshot(dag_path))
                 except (OSError, ValueError, TypeError, KeyError, SyntaxError, RecursionError, AttributeError):
                     return self.reply(422, {'error': 'Server DAG is missing or invalid; no fallback definition loaded'})
+            if self.path == '/api/dag/export':
+                return self.export_standalone()
             requested = unquote(urlsplit(self.path).path)
             path = (assets / ('index.html' if requested == '/' else requested.lstrip('/'))).resolve()
             if not path.is_relative_to(assets) or not path.is_file():
                 return self.reply(404, {'error': 'Not found'})
             super().do_GET()
+
+        def export_standalone(self):
+            # Export is read-only and independent of the optional execution service.
+            # Only the server's saved canonical revision/URL approval may authorize it.
+            from .standalone import export_python
+            from .standalone_runtime import ReplayFailure
+            from .browser_loop import DEFAULT_URLS
+            try:
+                with dag_lock:
+                    current = snapshot(dag_path)
+                    if self.headers.get('If-Match') != current['revision']:
+                        return self.reply(409, {'error': 'Saved DAG changed; reload and review before export'})
+                    urls = json.loads(os.environ.get('SRE_BROWSER_URLS', json.dumps(DEFAULT_URLS)))
+                    source = export_python(DAG.from_spec(current['definition']), current['revision'], urls)
+                    if snapshot(dag_path)['revision'] != current['revision']:
+                        return self.reply(409, {'error': 'Saved DAG changed during export; review again'})
+                    if len(source.encode('utf-8')) > LIMIT:
+                        raise ValueError('Artifact too large')
+                    return self.reply(200, {'source': source, 'revision': current['revision'], 'filename': 'workflow_dag.py'})
+            except ReplayFailure as error:
+                return self.reply(422, {'error': 'Standalone export rejected: ' + str(error)})
+            except (ValueError, TypeError, KeyError, SyntaxError, RecursionError, AttributeError):
+                return self.reply(422, {'error': 'Standalone export rejected: invalid saved replay data or approved URLs'})
+            except OSError:
+                return self.reply(503, {'error': 'Standalone export unavailable; saved source unchanged'})
 
         def do_HEAD(self):
             # Avoid a second static-file path bypassing the GET boundary.

@@ -10,7 +10,7 @@ import { reconnectInput } from './reconnect';
 import DAGInspector from './DAGInspector';
 import { importPageSeed } from './page-seed';
 import { exportDAGPython, fromDAG, applyLayout, layoutOnly, type LayoutSpec } from './dag';
-import { loadDAG, commitDAG, projectDAG, draftKey, type BackendDAG } from './backend';
+import { loadDAG, commitDAG, projectDAG, draftKey, rememberDAGRevision, type BackendDAG } from './backend';
 import ControlFlowEditor from './ControlFlowEditor';
 import TriageDesigner from './TriageDesigner';
 import Splitter from './Splitter';
@@ -59,7 +59,7 @@ export default function App(){
 
  function acceptDAG(value:BackendDAG,current:typeof w,positions=layoutOnly(current)){
   const projected=projectDAG(value,positions);
-  s.change({...projected,snippets:current.snippets});if(!projected.nodes.some(n=>n.id===useStudio.getState().selected))s.select((projected.nodes.find(n=>Object.hasOwn(n.data.config,'browser'))??projected.nodes[0]).id);revision.current=value.revision;setConnected(true);
+  s.change({...projected,snippets:current.snippets});if(!projected.nodes.some(n=>n.id===useStudio.getState().selected))s.select((projected.nodes.find(n=>Object.hasOwn(n.data.config,'browser'))??projected.nodes[0]).id);revision.current=value.revision;rememberDAGRevision(value.revision);setConnected(true);
  }
  async function loadBackend(){try{const value=await loadDAG();acceptDAG(value,useStudio.getState().workflow);notify('Loaded authoritative Python DAG. Layout remains local; no tasks executed.');}catch(e){notify(String(e));}}
  async function save(){try{
@@ -68,7 +68,7 @@ export default function App(){
   localStorage.setItem('sre-visual-layout/v1',JSON.stringify(layoutOnly(w)));
   localStorage.setItem('sre-demo-runs',JSON.stringify(s.history.slice(0,20)));
   if(!revision.current){notify('Draft + layout saved locally only. Load the backend DAG before committing functional changes.');return;}
-  const value=await commitDAG(w,revision.current);
+  const value=await commitDAG(w,revision.current);rememberDAGRevision(value.revision);
   const unchanged=draftKey(useStudio.getState().workflow)===draftKey(w);
   if(unchanged)acceptDAG(value,w);else revision.current=value.revision;
   localStorage.setItem('sre-functional-dag.py',value.python);
