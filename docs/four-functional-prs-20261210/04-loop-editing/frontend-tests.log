@@ -1,0 +1,39 @@
+
+> workflow-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /var/lib/openclaw/.openclaw/workspace/projects/observability_browser_agent/four-pr-snapshots-20261210/04-loop-editing-repository/ui
+
+ ✓ src/browser-observation.test.js (16 tests) 122ms
+ ✓ src/modal-keyboard.test.js (14 tests) 8ms
+ ✓ src/workflow.test.ts (39 tests) 16ms
+ ✓ src/python-artifacts.test.js (1 test) 20ms
+ ✓ src/dag.test.ts (8 tests) 24ms
+ ✓ src/dag-python.test.js (1 test) 74ms
+ ✓ src/reconnect.test.ts (3 tests) 14ms
+ ✓ src/python-recording.test.ts (8 tests) 10ms
+ ✓ src/sre.test.ts (10 tests) 12ms
+ ✓ src/control-snippets-layout.test.ts (28 tests) 37ms
+ ✓ src/connections.test.ts (8 tests) 35ms
+ ✓ src/browser.test.js (2 tests) 202ms
+ ✓ src/grid-state.test.tsx (5 tests) 22ms
+ ✓ src/python-revision.test.tsx (3 tests) 23ms
+ ✓ src/connection-layout.test.js (2 tests) 3ms
+ ✓ src/standalone-export.test.jsx (10 tests) 157ms
+ ✓ src/loop-editing.test.jsx (9 tests) 8ms
+ ✓ src/journey-proxy.test.js (1 test) 2ms
+ ✓ src/journey-ui.test.jsx (4 tests) 122ms
+ ✓ src/backend.test.js (8 tests) 287ms
+ ✓ src/ui-review.test.tsx (5 tests) 23ms
+ ✓ src/observer-session.test.js (3 tests) 391ms
+ ✓ src/reconnect-ui.test.tsx (4 tests) 31ms
+ ✓ src/keyboard-shortcuts.test.jsx (15 tests) 21ms
+ ✓ src/workspace-render.test.tsx (5 tests) 27ms
+ ✓ src/page-seed-cli.test.js (19 tests) 1174ms
+
+ Test Files  26 passed (26)
+      Tests  231 passed (231)
+   Start at  07:02:35
+   Duration  1.70s (transform 1.67s, setup 0ms, collect 7.09s, tests 2.86s, environment 5ms, prepare 2.07s)
+

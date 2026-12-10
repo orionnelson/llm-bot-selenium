@@ -5,6 +5,7 @@ import {useStudio} from './store';
 import {useGrid} from './grid-state';
 import {useJourneyDraft} from './journey-state';
 import {template} from './sre';
+import {loopTemplate} from './control';
 
 const h=vi.hoisted(()=>({cells:[],effects:[],queue:[],cursor:0,dirty:false,beforeEffects:null,keys:new Map(),flow:{fitView:vi.fn(),fitBounds:vi.fn(),getNodesBounds:vi.fn(()=>({x:0,y:0,width:805,height:370})),zoomIn:vi.fn(),zoomOut:vi.fn(),screenToFlowPosition:vi.fn(point=>point)}}));
 vi.mock('react',async original=>({...await original(),
@@ -58,6 +59,12 @@ it('preserves App Escape and explicit Ctrl+S when a button has focus',()=>{
  render(App);const closest=query=>query.split(',').includes('button')?{}:null,preventDefault=vi.fn();
  h.keys.get('keydown')({key:'Escape',target:{closest},preventDefault});expect(useStudio.getState().selected).toBe('');render(App);
  h.keys.get('keydown')({key:'s',ctrlKey:true,target:{closest},preventDefault});expect(preventDefault).toHaveBeenCalledOnce();expect(localStorage.setItem).toHaveBeenCalled();
+});
+it('actual Save shortcut reads a loop value committed before bubbling, not its older render snapshot',()=>{
+ const workflow=loopTemplate(),node=workflow.nodes.find(n=>n.data.action==='loop');useStudio.setState({workflow,selected:node.id});render(App);const keyboard=h.keys.get('keydown');
+ const current=useStudio.getState().workflow;useStudio.getState().change({...current,nodes:current.nodes.map(n=>n.id===node.id?{...n,data:{...n.data,config:{...n.data.config,loop:{...n.data.config.loop,stop:12}}}}:n)});
+ localStorage.setItem.mockClear();keyboard({key:'s',ctrlKey:true,target:{closest:()=>({})},preventDefault:vi.fn()});
+ const saved=JSON.parse(localStorage.setItem.mock.calls.find(([key])=>key==='sre-flow-template-v1')[1]);expect(saved.nodes.find(n=>n.id===node.id).data.config.loop.stop).toBe(12);
 });
 
 function elements(node){if(!node||typeof node!=='object')return [];return [node,...(Array.isArray(node.props?.children)?node.props.children:[node.props?.children]).flatMap(elements)];}

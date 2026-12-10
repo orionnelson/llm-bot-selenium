@@ -62,7 +62,7 @@ export default function App(){
   s.change({...projected,snippets:current.snippets});if(!projected.nodes.some(n=>n.id===useStudio.getState().selected))s.select((projected.nodes.find(n=>Object.hasOwn(n.data.config,'browser'))??projected.nodes[0]).id);revision.current=value.revision;rememberDAGRevision(value.revision);setConnected(true);
  }
  async function loadBackend(){try{const value=await loadDAG();acceptDAG(value,useStudio.getState().workflow);notify('Loaded authoritative Python DAG. Layout remains local; no tasks executed.');}catch(e){notify(String(e));}}
- async function save(){try{
+ async function save(){const w=useStudio.getState().workflow;try{
   validateOutputs(validateFlow(w));
   localStorage.setItem(KEY,JSON.stringify(w));
   localStorage.setItem('sre-visual-layout/v1',JSON.stringify(layoutOnly(w)));
