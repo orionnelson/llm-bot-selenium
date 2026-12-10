@@ -8,9 +8,11 @@ export async function gridStatus():Promise<GridStatus>{
  if(value.mode!=='test'||typeof value.grid?.ready!=='boolean'||!Array.isArray(value.approvedUrls)||!value.approvedUrls.every((u:unknown)=>typeof u==='string'))throw Error('Invalid Grid backend response');
  return value;
 }
-interface GridState {view:'grid'|'demo';run?:BrowserRun;history:BrowserRun[];status?:GridStatus;error:string;setRun:(run:BrowserRun)=>void;refresh:()=>Promise<void>;open:(id:string)=>Promise<void>}
-export const useGrid=create<GridState>((set)=>({view:'grid',history:[],error:'',
- setRun:(run)=>set(s=>({view:'grid',run,history:[run,...s.history.filter(r=>r.id!==run.id)].slice(0,20)})),
+let selectionGeneration=0;
+export function beginRecordingSelection(){const generation=++selectionGeneration;return ()=>generation===selectionGeneration;}
+interface GridState {view:'grid'|'demo';run?:BrowserRun;history:BrowserRun[];status?:GridStatus;error:string;setRun:(run:BrowserRun)=>void;refresh:()=>Promise<void>;open:(id:string,isMounted?:()=>boolean)=>Promise<boolean>}
+export const useGrid=create<GridState>((set,get)=>({view:'grid',history:[],error:'',
+ setRun:(run)=>{if(get().run?.id!==run.id)selectionGeneration++;set(s=>({view:'grid',run,history:[run,...s.history.filter(r=>r.id!==run.id)].slice(0,20)}));},
  refresh:async()=>{try{const [status,history]=await Promise.all([gridStatus(),browserHistory()]);set(s=>({status,history,error:'',run:s.run?history.find(r=>r.id===s.run!.id)??s.run:history.find(activeRun)}));}catch(e){set({status:undefined,error:String(e)});}},
- open:async(id)=>{try{const run=await browserRun(id);set({view:'grid',run,error:''});}catch(e){set({error:String(e)});}},
+ open:async(id,isMounted=()=>true)=>{const ownsSelection=beginRecordingSelection();try{const run=await browserRun(id);if(!ownsSelection()||!isMounted())return false;set({view:'grid',run,error:''});return true;}catch(e){if(ownsSelection()&&isMounted())set({error:String(e)});return false;}},
 }));

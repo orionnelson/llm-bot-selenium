@@ -1,0 +1,39 @@
+
+> workflow-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /var/lib/openclaw/.openclaw/workspace/projects/observability_browser_agent/four-pr-snapshots-20261210/01-recording-selection-repository/ui
+
+ ✓ src/browser-observation.test.js (16 tests) 131ms
+ ✓ src/recording-selection.test.ts (7 tests) 14ms
+ ✓ src/workflow.test.ts (39 tests) 14ms
+ ✓ src/dag.test.ts (8 tests) 11ms
+ ✓ src/python-artifacts.test.js (1 test) 44ms
+ ✓ src/control-snippets-layout.test.ts (28 tests) 24ms
+ ✓ src/sre.test.ts (10 tests) 18ms
+ ✓ src/reconnect.test.ts (3 tests) 17ms
+ ✓ src/python-recording.test.ts (8 tests) 20ms
+ ✓ src/connections.test.ts (8 tests) 31ms
+ ✓ src/grid-state.test.tsx (5 tests) 25ms
+ ✓ src/python-revision.test.tsx (3 tests) 20ms
+ ✓ src/dag-python.test.js (1 test) 137ms
+ ✓ src/browser.test.js (2 tests) 185ms
+ ✓ src/standalone-export.test.jsx (10 tests) 133ms
+ ✓ src/journey-proxy.test.js (1 test) 3ms
+ ✓ src/journey-ui.test.jsx (4 tests) 110ms
+ ✓ src/connection-layout.test.js (2 tests) 3ms
+ ✓ src/modal-keyboard.test.js (14 tests) 10ms
+ ✓ src/backend.test.js (8 tests) 272ms
+ ✓ src/ui-review.test.tsx (5 tests) 25ms
+ ✓ src/keyboard-shortcuts.test.jsx (14 tests) 26ms
+ ✓ src/reconnect-ui.test.tsx (4 tests) 35ms
+ ✓ src/workspace-render.test.tsx (5 tests) 26ms
+ ✓ src/observer-session.test.js (3 tests) 386ms
+ ✓ src/page-seed-cli.test.js (19 tests) 1081ms
+
+ Test Files  26 passed (26)
+      Tests  228 passed (228)
+   Start at  07:02:10
+   Duration  1.67s (transform 1.76s, setup 0ms, collect 7.88s, tests 2.80s, environment 5ms, prepare 2.20s)
+
