@@ -1,0 +1,35 @@
+{
+  "stage": "02-frame-recovery-repository",
+  "state": "passed-component-fixture",
+  "source_manifest_verified": true,
+  "archive_sha256": "9f3ee5c62a7f69994cead1b4c920a45de9f475618b74dc4b753b7710fd1a4415",
+  "build_index_sha256": "bd6702a6479988e45a5a15bb3fb0cbe2ea33f195bfcdab289ce0728feff198f7",
+  "backend_integration_claimed": false,
+  "product_changed": false,
+  "synthetic_api_fixtures": true,
+  "session_closed": true,
+  "direct_preview": "blocked: TimeoutException",
+  "transport": "Per-owned-browser CDP serves byte-exact compiled index/assets and explicit synthetic APIs at existing consented fixture origin; NOT live backend acceptance",
+  "checks": {
+    "failed_frame_explicit": true,
+    "playback_paused": true,
+    "exact_asset_retried": true,
+    "no_frame_substitution": true
+  },
+  "api_writes": [],
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "screenshots": [
+    "00-direct-preview-blocker.png",
+    "01-frame-failure-and-retry.png",
+    "02-exact-frame-recovered.png"
+  ]
+}
