@@ -1,0 +1,37 @@
+{
+  "stage": "03-layout-preservation-repository",
+  "state": "passed-component-fixture",
+  "source_manifest_verified": true,
+  "archive_sha256": "90c53d1898586cab30b81cb4692245b43637b59f25cb6078ed49e05485e356e1",
+  "build_index_sha256": "95a130b32a32165c8ea8d1838dc6359c9c4c0a97b426a5dda755858ee20aa369",
+  "backend_integration_claimed": false,
+  "product_changed": false,
+  "synthetic_api_fixtures": true,
+  "session_closed": true,
+  "direct_preview": "blocked: TimeoutException",
+  "transport": "Per-owned-browser CDP serves byte-exact compiled index/assets and explicit synthetic APIs at existing consented fixture origin; NOT live backend acceptance",
+  "limitations": [
+    "No native Redo browser acceptance claimed. The existing Ctrl+Shift+Z handler checks lowercase z and does not handle the uppercase Z emitted by the browser. Edit-to-Undo history preservation is separately covered by the actual-handler unit regression. Earlier failed capture attempts are retained unchanged."
+  ],
+  "checks": {
+    "late_layout_rejected": true,
+    "intervening_edit_retained": true,
+    "retry_notice_visible": true
+  },
+  "api_writes": [],
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "screenshots": [
+    "00-direct-preview-blocker.png",
+    "01-edit-during-pending-layout.png",
+    "02-edit-retained-and-retry-notice.png"
+  ]
+}
