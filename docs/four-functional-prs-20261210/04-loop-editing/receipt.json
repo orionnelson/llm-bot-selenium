@@ -1,0 +1,42 @@
+{
+  "stage": "04-loop-editing-repository",
+  "state": "passed-component-fixture",
+  "source_manifest_verified": true,
+  "archive_sha256": "a0a4f474f34e6595df72a80cf38ffd4f59725e0caffac013e1146898dc59530b",
+  "build_index_sha256": "3d605ce5608688929227174a49480491ce24815c557672c51e5408df7e6fd3b5",
+  "backend_integration_claimed": false,
+  "product_changed": false,
+  "synthetic_api_fixtures": true,
+  "session_closed": true,
+  "direct_preview": "blocked: TimeoutException",
+  "transport": "Per-owned-browser CDP serves byte-exact compiled index/assets and explicit synthetic APIs at existing consented fixture origin; NOT live backend acceptance",
+  "checks": {
+    "native_negative_edit": true,
+    "save_shortcut_committed_visible_value": true,
+    "invalid_draft_blocked_save": true,
+    "validation_message_in_viewport": true
+  },
+  "api_writes": [
+    {
+      "method": "PUT",
+      "path": "/api/dag",
+      "synthetic_only": true
+    }
+  ],
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "screenshots": [
+    "00-direct-preview-blocker.png",
+    "01-negative-loop-step.png",
+    "02-shortcut-saves-committed-value.png",
+    "03-readable-validation-error.png"
+  ]
+}
