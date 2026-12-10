@@ -1,0 +1,39 @@
+
+> workflow-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /var/lib/openclaw/.openclaw/workspace/projects/observability_browser_agent/four-pr-snapshots-20261210/02-frame-recovery-repository/ui
+
+ ✓ src/browser-observation.test.js (16 tests) 102ms
+ ✓ src/modal-keyboard.test.js (14 tests) 9ms
+ ✓ src/workflow.test.ts (39 tests) 38ms
+ ✓ src/python-artifacts.test.js (1 test) 23ms
+ ✓ src/dag.test.ts (8 tests) 30ms
+ ✓ src/python-recording.test.ts (8 tests) 19ms
+ ✓ src/control-snippets-layout.test.ts (28 tests) 40ms
+ ✓ src/reconnect.test.ts (3 tests) 12ms
+ ✓ src/sre.test.ts (10 tests) 18ms
+ ✓ src/connections.test.ts (8 tests) 38ms
+ ✓ src/python-revision.test.tsx (3 tests) 22ms
+ ✓ src/grid-state.test.tsx (5 tests) 20ms
+ ✓ src/browser.test.js (2 tests) 154ms
+ ✓ src/dag-python.test.js (1 test) 139ms
+ ✓ src/standalone-export.test.jsx (10 tests) 130ms
+ ✓ src/frame-recovery.test.jsx (4 tests) 9ms
+ ✓ src/connection-layout.test.js (2 tests) 4ms
+ ✓ src/backend.test.js (8 tests) 247ms
+ ✓ src/journey-proxy.test.js (1 test) 2ms
+ ✓ src/journey-ui.test.jsx (4 tests) 185ms
+ ✓ src/ui-review.test.tsx (5 tests) 23ms
+ ✓ src/workspace-render.test.tsx (5 tests) 34ms
+ ✓ src/reconnect-ui.test.tsx (4 tests) 39ms
+ ✓ src/keyboard-shortcuts.test.jsx (14 tests) 22ms
+ ✓ src/observer-session.test.js (3 tests) 398ms
+ ✓ src/page-seed-cli.test.js (19 tests) 1037ms
+
+ Test Files  26 passed (26)
+      Tests  225 passed (225)
+   Start at  07:02:23
+   Duration  1.62s (transform 1.86s, setup 0ms, collect 8.08s, tests 2.79s, environment 5ms, prepare 2.07s)
+
