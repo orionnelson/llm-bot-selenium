@@ -1,5 +1,5 @@
-import {forwardRef,useEffect,useImperativeHandle,useState} from 'react';
-import {useGrid} from './grid-state';
+import {forwardRef,useEffect,useImperativeHandle,useRef,useState} from 'react';
+import {useGrid,beginRecordingSelection} from './grid-state';
 import {activeRun,browserRun,cancelBrowserRun,parseRun,recordingAsset,type BrowserRun} from './browser';
 import GridSessionView from './GridSessionView';
 import {useJourneyDraft,or9Steps} from './journey-state';
@@ -24,6 +24,8 @@ export async function startJourney(url:string,steps:string[]):Promise<{id:string
 }
 
 const JourneyRecorder=forwardRef<JourneyHandle,{onPlan:(definition:DAGSpec)=>void;notify:(text:string)=>void}>(function JourneyRecorder({onPlan,notify},ref){
+ const mounted=useRef(true);useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+ const selectionError=useGrid(s=>s.error);
  const draft=useJourneyDraft(),{run,history,setRun}=useGrid(),[busy,setBusy]=useState(false),[error,setError]=useState(''),[focusFrame,setFocusFrame]=useState<number|undefined>();
  const live=!!run&&activeRun(run);
  useEffect(()=>{void useGrid.getState().refresh();const id=setInterval(()=>void useGrid.getState().refresh(),10000);return()=>clearInterval(id);},[]);
@@ -32,15 +34,15 @@ const JourneyRecorder=forwardRef<JourneyHandle,{onPlan:(definition:DAGSpec)=>voi
  useEffect(()=>{if(live)draft.seek(null);},[live,run?.id]);
  useEffect(()=>{if(run?.journey)onPlan(run.journey.definition);},[run?.id]);
  useEffect(()=>{if(live&&run?.steps.length)useStudio.getState().select(run.steps.at(-1)!.id);},[live,run?.id,run?.steps.length]);
- async function start(){if(busy||live)return;setBusy(true);setError('');try{const value=await startJourney(draft.url,draft.steps);setRun(await browserRun(value.id));draft.seek(null);notify('Recording started. Each instruction is a real browser DAG step.');}catch(e){setError(String(e));notify(String(e));}finally{setBusy(false);}}
+ async function start(){if(busy||live)return;const ownsSelection=beginRecordingSelection();setBusy(true);setError('');try{const value=await startJourney(draft.url,draft.steps),next=await browserRun(value.id);if(!mounted.current||!ownsSelection())return;setRun(next);draft.seek(null);notify('Recording started. Each instruction is a real browser DAG step.');}catch(e){if(mounted.current&&ownsSelection()){setError(String(e));notify(String(e));}}finally{if(mounted.current)setBusy(false);}}
  async function cancel(){if(run){await cancelBrowserRun(run.id);setRun(await browserRun(run.id));}}
  useImperativeHandle(ref,()=>({start,cancel}));
  function selectStep(id:string){useStudio.getState().select(id);const step=run?.steps.find(s=>s.id===id);if(!step||!run)return;const asset=step.after??step.before,index=run.frames.indexOf(asset);if(index>=0){setFocusFrame(index);draft.seek(run.frameTimesMs?.[index]??0);}}
- async function open(id:string){try{const value=await browserRun(id);setRun(value);if(value.journey){draft.setUrl(value.url);draft.setSteps(value.journey.instructions);}setFocusFrame(undefined);}catch(e){setError(String(e));}}
+ async function open(id:string){setError('');if(await useGrid.getState().open(id,()=>mounted.current)){const value=useGrid.getState().run!;if(value.journey){draft.setUrl(value.url);draft.setSteps(value.journey.instructions);}setFocusFrame(undefined);}}
  const facts=run?.steps.flatMap(s=>s.facts??[])??[],uniqueFacts=facts.filter((f,i)=>facts.findIndex(v=>v.label===f.label)===i);
  return <section className="journey-recorder" aria-label="Browser session and DAG playback"><form className="journey-url" onSubmit={e=>{e.preventDefault();void start();}}><input aria-label="Session URL" placeholder="https://any-public-page.example/" type="url" maxLength={2048} required disabled={live||busy} value={live?(run?.currentUrl??draft.url):draft.url} onChange={e=>draft.setUrl(e.target.value)}/><button className="primary" disabled={live||busy} type="submit">{busy?'Opening…':'● Record'}</button>{live&&<button type="button" onClick={()=>void cancel().catch(e=>setError(String(e)))}>Stop</button>}</form>
  <header className="journey-session-status"><b>{run?(live?'LIVE SESSION':'SESSION REPLAY'):'Ready to record'}</b><span>{live?(run.status==='cancelling'?'Stopping after the current coder request…':run.phase==='thinking'?'Coder is planning the next action…':run.phase):run?.status??'Enter a URL, write steps, then Record'}</span>{history.length>0&&<select aria-label="Recorded sessions" disabled={live} value={run?.id??''} onChange={e=>void open(e.target.value)}><option value="" disabled>Recorded sessions</option>{history.map(r=><option key={r.id} value={r.id}>{new Date(r.startedAt).toLocaleTimeString()} · {new URL(r.url).hostname} · {r.status}</option>)}</select>}</header>
- {error&&<p role="alert" className="red">{error}</p>}{run?.error&&<p role="alert" className="red">{run.reason??run.error}</p>}
+ {selectionError&&<p role="alert" className="red">{selectionError}</p>}{error&&<p role="alert" className="red">{error}</p>}{run?.error&&<p role="alert" className="red">{run.reason??run.error}</p>}
  {run?<><GridSessionView run={run} compact focusFrame={focusFrame} onFrame={ms=>draft.seek(live?null:ms)}/><ol className="journey-step-status" aria-label="DAG playback steps">{run.steps.map(step=><li key={step.id}><button onClick={()=>selectStep(step.id)}><span className={'step-dot '+step.state}>{step.state==='verified'?'✓':step.state==='running'?'●':step.state==='failed'?'!':'○'}</span>{step.label}</button>{step.result&&<small>{step.result}</small>}</li>)}</ol>
  {uniqueFacts.length>0&&<section className="journey-facts"><b>Observed article counts by source</b>{uniqueFacts.map(f=><p key={f.label}><span>{f.label}</span><strong>{f.count} articles</strong></p>)}<small>Counts read from the page, not inferred totals. Source-by-source screenshots are in the recording timeline.</small></section>}
  {run.steps.some(s=>s.generatedPython)&&<section className="journey-functions" aria-label="Generated browser functions"><h4>Generated functional code</h4><p>The local AI generates one restricted Python browser function per step. The controller validates its syntax, page evidence and public action, then interprets it through Selenium Grid—not unrestricted Python.</p>{run.steps.filter(s=>s.generatedPython).map(s=><details key={s.id}><summary>{s.label} · {s.state}</summary><pre>{s.generatedPython}</pre><p>Observed result: {s.result??'No verified result yet'}</p>{s.articles?.map((a,i)=><article key={i}><b>{a.title}</b><p>{a.text}</p><small>{a.url} · visible page excerpt, not a full linked-article read</small></article>)}</details>)}</section>}

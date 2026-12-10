@@ -1,0 +1,35 @@
+{
+  "stage": "01-recording-selection-repository",
+  "state": "passed-component-fixture",
+  "source_manifest_verified": true,
+  "archive_sha256": "41834ba2e8fc2d8756556b03797fdbfa9e95257fc076fce9d075bb99c55a8471",
+  "build_index_sha256": "b613ece092b9be7374e277b820e8f90e29ccd91dff2057902616b27297f82ecd",
+  "backend_integration_claimed": false,
+  "product_changed": false,
+  "synthetic_api_fixtures": true,
+  "session_closed": true,
+  "direct_preview": "blocked: TimeoutException",
+  "transport": "Per-owned-browser CDP serves byte-exact compiled index/assets and explicit synthetic APIs at existing consented fixture origin; NOT live backend acceptance",
+  "checks": {
+    "newest_recording_retained": true,
+    "matching_frame_retained": true,
+    "superseded_error_absent": true
+  },
+  "api_writes": [],
+  "browser": "MicrosoftEdge",
+  "browser_version": "155.0.4283.45",
+  "window": {
+    "width": 1720,
+    "height": 1200
+  },
+  "viewport": {
+    "height": 1069,
+    "width": 1712
+  },
+  "screenshots": [
+    "00-direct-preview-blocker.png",
+    "01-newest-recording-b.png",
+    "02-stale-success-ignored.png",
+    "03-stale-error-ignored.png"
+  ]
+}
